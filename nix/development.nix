@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 {
-  perSystem = { pkgs, lib, ... }:
+  perSystem = { pkgs, lib, system, ... }:
     let
       themeName = (builtins.fromTOML (builtins.readFile "${inputs.theme}/theme.toml")).name;
     in
@@ -10,7 +10,7 @@
         name = "rigille.com";
         packages = with pkgs; [
           zola
-          wrangler
+          inputs.nixpkgs-fresh.legacyPackages.${system}.wrangler
           nodePackages.gramma
         ];
         shellHook = ''

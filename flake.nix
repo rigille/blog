@@ -4,6 +4,7 @@
   inputs = {
     flake-parts = { url = "github:hercules-ci/flake-parts"; inputs.nixpkgs-lib.follows = "nixpkgs"; };
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs-fresh.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     theme = { url = "github:getzola/even"; flake = false; };
     nix-filter.url = "github:numtide/nix-filter";
   };
