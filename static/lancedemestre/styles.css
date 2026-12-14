@@ -23,6 +23,16 @@ header{background:radial-gradient(circle at 85% 30%,var(--or2) 0 22%,transparent
 header .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
 header h1{font-size:clamp(56px,11vw,112px);color:var(--sky)}
 .sub{font-family:Anton,Impact,sans-serif;font-size:clamp(24px,4vw,36px);line-height:1.1;color:var(--deep);margin-bottom:.6em}
+.title{display:flex;align-items:center;gap:clamp(16px,4vw,40px);margin-bottom:18px}
+.title h1{margin:0}
+.calendar{flex:none;margin-top:10px;position:relative;width:150px;padding-bottom:12px;background:#fff;color:var(--deep);border-radius:14px;text-align:center;transform:rotate(-4deg);box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.calendar::before{content:"";position:absolute;top:-10px;left:34px;width:10px;height:24px;border-radius:6px;background:#dfe7f1;box-shadow:72px 0 0 #dfe7f1}
+.calendar b{display:block;padding:16px 0 6px;border-radius:14px 14px 0 0;background:var(--deep);color:#fff;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:.06em;text-transform:uppercase}
+.calendar strong{display:block;margin-top:6px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:76px;line-height:1;color:var(--or)}
+.calendar small{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6d5446}
+.countdown{position:absolute;right:-12px;bottom:-16px;transform:rotate(9deg);padding:5px 14px;border-radius:99px;background:var(--sky);color:var(--deep);font-family:Anton,Impact,sans-serif;font-size:21px;letter-spacing:.03em;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.countdown.today{background:#ffd23f;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:rotate(9deg) scale(1.12)}}
 .when{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:rgba(0,0,0,.16);border-radius:16px;padding:16px 18px;margin:18px 0}
 .when b{font-weight:800}
 .cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--sky);color:var(--deep);font-weight:800;text-decoration:none;font-size:18px}
@@ -30,6 +40,7 @@ header h1{font-size:clamp(56px,11vw,112px);color:var(--sky)}
 .cta svg{width:22px;height:22px}
 .king{width:100%;max-width:340px;justify-self:center}
 @media(max-width:760px){header .in{grid-template-columns:1fr}.king{max-width:170px;order:-1}}
+@media(max-width:480px){.calendar{width:116px;padding-bottom:10px}.calendar::before{left:26px;box-shadow:54px 0 0 #dfe7f1}.calendar b{font-size:22px;padding-top:14px}.calendar strong{font-size:56px}.calendar small{font-size:10px}}
 
 /* como participar */
 #encontro{background:var(--deep);color:#fff}

@@ -22,11 +22,16 @@
 <header class="band" id="topo">
   <div class="in">
     <div>
-      <h1>Lance de Mestre</h1>
+      <div class="title">
+        <h1>Lance de Mestre</h1>
+        <div class="calendar" role="img" aria-label="Toda terça-feira, às 19h">
+          <b>Terça</b><strong>19h</strong><small>toda semana</small>
+          <span class="countdown" id="countdown" hidden></span>
+        </div>
+      </div>
       <div class="sub">Encontros semanais de xadrez. Do primeiro movimento ao xeque-mate.</div>
       <p>Nunca jogou? Joga desde criança? Tanto faz. Aqui está tudo o que você precisa para sentar à mesa na próxima terça.</p>
       <div class="when">
-        <b>Quando</b><span>Toda terça-feira, às 19h</span>
         <b>Onde</b><span>Espaço Diversão no Mestre, piso L2, Shopping Mestre Álvaro, Serra (ES)</span>
         <b>Quem</b><span>Aberto a todos, de iniciantes a experientes</span>
       </div>
@@ -179,6 +184,18 @@ document.getElementById('next').addEventListener('click',()=>go(1));
 list.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
 const lesson=document.getElementById('lesson');
 if(location.protocol==='file:'){lesson.innerHTML='<a href="https://youtu.be/XqPbouFQJBo" aria-label="Assistir no YouTube"><img src="https://i.ytimg.com/vi/XqPbouFQJBo/hqdefault.jpg" alt=""><span>&#9654;</span></a>'}
+}
+</script>
+<script>
+{
+const countdown=document.getElementById('countdown');
+const forced=['domingo','segunda','terca','quarta','quinta','sexta','sabado'].indexOf(new URLSearchParams(location.search).get('dia'));
+const weekday=forced>=0?forced:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short'}).format(new Date()));
+if(weekday===1||weekday===2){
+countdown.textContent=weekday===2?'Hoje!':'Amanhã';
+countdown.classList.toggle('today',weekday===2);
+countdown.hidden=false;
+}
 }
 </script>
 </body>
